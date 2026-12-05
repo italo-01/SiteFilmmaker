@@ -213,76 +213,282 @@ body {
   overflow: hidden;
 }
 
-.hero-section-wrap {
+/* ==========================================================================
+   HERO CINE (centralizada, colchetes, REC, brilho e grão — só CSS)
+   ========================================================================== */
+.hero-cine {
+  --hc-gold: #f0b429;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Header dentro da hero (escopado: sobre.html não muda) */
+.hero-cine .header-row {
+  border-bottom: 1px solid #242424;
+}
+
+.hero-cine .header-row::before,
+.hero-cine .header-row::after {
+  display: none;
+}
+
+.hero-cine .nav-item {
+  font-weight: 600;
+  color: #b9b9b9;
+}
+
+.hero-cine .nav-item:hover,
+.hero-cine .nav-item.active {
+  color: var(--hc-gold);
+}
+
+.hero-cine .nav-item.active {
+  font-weight: 700;
+}
+
+.hero-cine .nav-wa {
+  padding: 0.4rem 1.1rem;
+  border: 1.5px solid var(--hc-gold);
+  border-radius: 999px;
+  color: var(--text-cream);
+}
+
+.hero-cine a:focus-visible {
+  outline: 2px solid var(--hc-gold);
+  outline-offset: 4px;
+}
+
+/* Área da hero: ocupa o resto da tela abaixo do header */
+.hc {
   position: relative;
-  z-index: 2;
   flex: 1;
   display: flex;
   align-items: center;
-  padding-top: 2rem;
-  padding-bottom: 3.5rem;
+  justify-content: center;
+  padding: 4.5rem 1.5rem;
+  margin: 0 1.25rem 1.25rem;
+  text-align: center;
+  isolation: isolate;
 }
 
-.hero-minimal {
-  width: 100%;
+/* Brilho dourado atrás do título */
+.hc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 55% 45% at 50% 42%, rgba(240, 180, 41, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+/* Grão de filme estático (SVG 160px em data-URI) */
+.hc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Colchetes dourados nos 4 cantos */
+.hc-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 0 solid var(--hc-gold);
+  pointer-events: none;
+}
+
+.hc-tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+.hc-tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+.hc-bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+.hc-br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+
+/* REC + timecode (canto superior esquerdo) e 24 fps · 4K (inferior direito) */
+.hc-rec,
+.hc-meta {
+  position: absolute;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-rec {
+  top: 1.35rem;
+  left: 3.6rem;
   display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-cream);
+}
+
+.hc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e53935;
+}
+
+#heroTimecode {
+  display: inline-block;
+  min-width: 15ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-meta {
+  bottom: 1.35rem;
+  right: 3.6rem;
+  color: #8d8d8d;
+}
+
+/* Conteúdo central */
+.hc-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
-.hero-text-col {
-  max-width: 580px;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
-}
-
-/* "EU SOU" — tiny, uppercase, muito apagado, letra-espaçada */
-.hero-kicker {
+.hc-title {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 0.8rem;
-  font-weight: 400;
-}
-
-/* Nome principal — Source Sans 3, peso 900 (ultra bold), enorme */
-.hero-name {
-  font-family: var(--font-sans);
-  font-size: clamp(3.2rem, 6vw, 4.8rem);
+  font-size: clamp(3.4rem, 11vw, 8rem);
   font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   color: var(--text-cream);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.2rem;
-}
-
-/* Subtítulo — Playfair Display, itálico, cor cream */
-.hero-subtitle {
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--text-cream);
-  line-height: 1.45;
   margin-bottom: 1.6rem;
-  opacity: 0.92;
+  animation: hcReveal 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-/* Bio — Source Sans 3, peso 400 */
-.hero-bio {
-  font-family: var(--font-sans);
-  font-size: 1.22rem;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.8;
-  margin-bottom: 2.4rem;
-  font-weight: 400;
+.hc-title span {
+  color: var(--hc-gold);
 }
 
-.hero-actions {
+.hc-tagline {
+  max-width: 28ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.4;
+  color: var(--text-cream);
+  margin-bottom: 1rem;
+}
+
+.hc-support {
+  max-width: 46ch;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: #b9b9b9;
+  margin-bottom: 2.2rem;
+}
+
+.hc-actions {
   display: flex;
-  align-items: center;
-  gap: 1.2rem;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.hc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hc-btn-primary {
+  background: var(--hc-gold);
+  color: #0d0d0d;
+  box-shadow: 0 6px 20px rgba(240, 180, 41, 0.22);
+}
+
+.hc-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(240, 180, 41, 0.4);
+}
+
+.hc-btn-ghost {
+  border: 1.5px solid var(--hc-gold);
+  color: var(--text-cream);
+}
+
+.hc-btn-ghost:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(240, 180, 41, 0.16);
+}
+
+.hc-micro {
+  font-size: 0.85rem;
+  color: #8d8d8d;
+}
+
+@keyframes hcReveal {
+  from { clip-path: inset(-15% 50% -15% 50%); }
+  to   { clip-path: inset(-15% 0 -15% 0); }
+}
+
+@media (max-width: 768px) {
+  .hero-cine .nav-sobre {
+    display: none;
+  }
+
+  .hero-cine .nav-wa {
+    padding: 0.3rem 0.8rem;
+  }
+
+  .hc {
+    padding: 3.5rem 1rem;
+    margin: 0 0.75rem 0.75rem;
+  }
+
+  .hc-corner {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hc-tl { border-top-width: 2px; border-left-width: 2px; }
+  .hc-tr { border-top-width: 2px; border-right-width: 2px; }
+  .hc-bl { border-bottom-width: 2px; border-left-width: 2px; }
+  .hc-br { border-bottom-width: 2px; border-right-width: 2px; }
+
+  .hc-rec,
+  .hc-meta {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hc-rec { top: 0.85rem; left: 2.2rem; }
+  .hc-meta { bottom: 0.85rem; right: 2.2rem; }
+
+  .hc-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .hc-support {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-title {
+    animation: none;
+  }
 }
 
 /* Botão Principal Amarelo Âmbar (Estilo da Imagem) */
@@ -1042,64 +1248,6 @@ body {
 
 
 
-
-  .hero-section-wrap {
-    padding-top: 1.5rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .hero-minimal {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .hero-text-col {
-    text-align: center;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-
-  .hero-kicker {
-    text-align: center;
-    font-size: 0.74rem;
-    letter-spacing: 0.26em;
-    margin-bottom: 0.7rem;
-  }
-
-  .hero-name {
-    text-align: center;
-    font-size: clamp(2.8rem, 11vw, 3.8rem);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.85rem;
-  }
-
-  .hero-subtitle {
-    text-align: center;
-    font-size: 1.2rem;
-    line-height: 1.45;
-    margin-bottom: 1.3rem;
-    opacity: 0.92;
-  }
-
-  .hero-bio {
-    text-align: center;
-    font-size: 1.04rem;
-    line-height: 1.72;
-    margin: 0 auto 2rem auto;
-    max-width: 480px;
-  }
-
-  .hero-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.9rem;
-    flex-wrap: wrap;
-  }
 
   /* Carrossel de Vídeos no Celular (Deslizar/Arrastar para o lado - Imagem 2) */
   .home-portfolio-section {
