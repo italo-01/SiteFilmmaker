@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sitefilmmaker.vercel.app/sitemap.xml
