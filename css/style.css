@@ -481,23 +481,23 @@ body {
   }
 }
 
-/* Celular: menu completo (Início, Portfólio, Sobre, WhatsApp) mais compacto.
-   Se não couber numa linha, o menu quebra para baixo do logo, centralizado. */
+/* Celular (todas as páginas): sem logo, menu centralizado.
+   Na home, os 4 itens cabem numa linha a partir de 320px. */
 @media (max-width: 480px) {
-  .hero-cine .header-row {
-    flex-wrap: wrap;
+  .header-row {
     justify-content: center;
-    column-gap: 0.75rem;
-    row-gap: 0.6rem;
   }
 
-  .hero-cine .logo {
-    font-size: 0.85rem;
+  .header-row .logo {
+    display: none;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .hero-cine .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 0.4rem 0.75rem;
   }
 
