@@ -7,6 +7,18 @@
   <meta name="description" content="Filmmaker em Patos de Minas/MG: vídeos institucionais e estratégicos que mostram a trajetória, a equipe e os bastidores da sua marca. Peça seu orçamento.">
   <link rel="canonical" href="https://sitefilmmaker.vercel.app/">
 
+  <!-- Sempre abrir no topo (Início): o navegador não restaura a rolagem anterior.
+       Links com # (ex.: #portfolio) continuam funcionando. -->
+  <script>
+    (function () {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      function toTop() { if (!location.hash) window.scrollTo(0, 0); }
+      window.addEventListener('load', toTop);
+      // Página restaurada da memória (voltar / reabrir a aba no celular)
+      window.addEventListener('pageshow', function (e) { if (e.persisted) toTop(); });
+    })();
+  </script>
+
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
