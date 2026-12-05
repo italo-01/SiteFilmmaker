@@ -3,15 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rafael Filmes</title>
-  <meta name="description" content="Filmes e registros corporativos para empresas. Mostrando como você construiu o seu negócio e sua equipe.">
+  <title>Rafael Filmes | Filmmaker em Patos de Minas - MG</title>
+  <meta name="description" content="Filmmaker em Patos de Minas/MG: vídeos institucionais e estratégicos que mostram a trajetória, a equipe e os bastidores da sua marca. Peça seu orçamento.">
+  <link rel="canonical" href="https://sitefilmmaker.vercel.app/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Rafael Filmes">
+  <meta property="og:title" content="Rafael Filmes | Filmmaker em Patos de Minas - MG">
+  <meta property="og:description" content="Filmmaker em Patos de Minas/MG: vídeos institucionais e estratégicos que mostram a trajetória, a equipe e os bastidores da sua marca. Peça seu orçamento.">
+  <meta property="og:url" content="https://sitefilmmaker.vercel.app/">
+  <meta property="og:image" content="https://sitefilmmaker.vercel.app/img/captacao_poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rafael Filmes | Filmmaker em Patos de Minas - MG">
+  <meta name="twitter:description" content="Filmmaker em Patos de Minas/MG: vídeos institucionais e estratégicos que mostram a trajetória, a equipe e os bastidores da sua marca. Peça seu orçamento.">
+  <meta name="twitter:image" content="https://sitefilmmaker.vercel.app/img/captacao_poster.jpg">
+
+  <!-- Dados estruturados (SEO local) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Rafael Filmes",
+    "description": "Filmmaker em Patos de Minas/MG: vídeos institucionais e estratégicos para marcas e empresas.",
+    "url": "https://sitefilmmaker.vercel.app/",
+    "image": "https://sitefilmmaker.vercel.app/img/captacao_poster.jpg",
+    "telephone": "+55 34 99823-999",
+    "sameAs": ["https://www.instagram.com/_rafaelfilms/"],
+    "areaServed": {
+      "@type": "City",
+      "name": "Patos de Minas"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Patos de Minas",
+      "addressRegion": "MG",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
 
   <!-- Fontes: só os pesos usados (Source Sans 3 400/600/700/900 + Playfair Display itálico 500) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -132,7 +170,7 @@
           <!-- Vídeo 1 -->
           <article class="portfolio-card">
             <div class="portfolio-video-wrap">
-              <video class="portfolio-video" disablePictureInPicture preload="auto" playsinline>
+              <video class="portfolio-video" disablePictureInPicture preload="metadata" playsinline>
                 <source src="videos/image8183.mp4#t=0.1" type="video/mp4">
                 Seu navegador não suporta este formato de vídeo.
               </video>
@@ -142,7 +180,7 @@
           <!-- Vídeo 2 -->
           <article class="portfolio-card">
             <div class="portfolio-video-wrap">
-              <video class="portfolio-video" disablePictureInPicture preload="auto" playsinline>
+              <video class="portfolio-video" disablePictureInPicture preload="metadata" playsinline>
                 <source src="videos/image7688.mp4#t=0.1" type="video/mp4">
                 Seu navegador não suporta este formato de vídeo.
               </video>
@@ -152,7 +190,7 @@
           <!-- Vídeo 3 -->
           <article class="portfolio-card">
             <div class="portfolio-video-wrap">
-              <video class="portfolio-video" disablePictureInPicture preload="auto" playsinline>
+              <video class="portfolio-video" disablePictureInPicture preload="metadata" playsinline>
                 <source src="videos/image8112.mp4#t=0.1" type="video/mp4">
                 Seu navegador não suporta este formato de vídeo.
               </video>
@@ -288,9 +326,19 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <span><strong>Rafael Filmes</strong> &bull; Produção de conteúdo em vídeo</span>
-      <a href="https://wa.me/553499823999" target="_blank" rel="noopener noreferrer" class="footer-wa">
-        +55 (34) 99823-999
-      </a>
+      <div class="footer-contact">
+        <a href="https://wa.me/553499823999" target="_blank" rel="noopener noreferrer" class="footer-wa">
+          +55 (34) 99823-999
+        </a>
+        <a href="https://www.instagram.com/_rafaelfilms/" target="_blank" rel="noopener noreferrer" class="footer-wa footer-ig" aria-label="Instagram de Rafael Filmes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle cx="17.6" cy="6.4" r="0.6" fill="currentColor"></circle>
+          </svg>
+        </a>
+      </div>
+      <p class="footer-local">Filmmaker em Patos de Minas/MG · Vídeos institucionais para empresas da cidade e região</p>
     </div>
   </footer>
 
